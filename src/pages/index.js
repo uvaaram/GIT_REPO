@@ -2,6 +2,7 @@ import Head from "next/head";
 import Image from "next/image";
 import { Geist, Geist_Mono } from "next/font/google";
 import styles from "@/styles/Home.module.css";
+import { useRouter } from "next/router";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,6 +15,12 @@ const geistMono = Geist_Mono({
 });
 
 export default function Home() {
+  const router = useRouter();
+
+  const handleDashboardRedirect = () => {
+    router.push('/dashboards');
+  };
+
   return (
     <>
       <Head>
@@ -65,6 +72,15 @@ export default function Home() {
             >
               Read our docs
             </a>
+          </div>
+
+          <div className={styles.apiKeySection}>
+            <button 
+              className={styles.apiKeyButton}
+              onClick={handleDashboardRedirect}
+            >
+              🔑 Manage API Keys
+            </button>
           </div>
         </main>
         <footer className={styles.footer}>

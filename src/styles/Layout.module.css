@@ -1,0 +1,34 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.main {
+  flex: 1;
+  min-height: 100vh;
+  background: #f8fafc;
+  transition: margin-left 0.3s ease;
+}
+
+.mainWithSidebar {
+  margin-left: 280px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .mainWithSidebar {
+    margin-left: 0;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .layout {
+    background: #0f172a;
+  }
+  
+  .main {
+    background: #0f172a;
+  }
+} 
